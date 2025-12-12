@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>HealthSure - Dashboard</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="logo">HS</div>
+      <h1>HealthSure Policy Operations Portal</h1>
+    </div>
+
+    <div class="header-search">
+      <div class="search" role="search" aria-label="Search patients">
+        <input type="search" placeholder="Search patients by name / phone / email" />
+        <span class="icon">🔍</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GRID -->
+  <main class="container">
+
+    <!-- LEFT PANEL -->
+    <section class="panel left-panel">
+      <div class="actions">
+        <button class="btn-primary" onclick="openModal()">＋ Onboard New Patient</button>
+      </div>
+      
+      <div class="list-header">
+        <div>Name</div>
+        <div>Phone</div>
+        <div>City</div>
+        <div style="text-align:center">Active Policies</div>
+      </div>
+
+      
+        <div class="list-item">
+          <div>Jessica Kim</div>
+          <div>(555) 123-4567</div>
+          <div>San Francisco</div>
+          <div style="text-align:center">2</div>
+        </div>
+      </div>
+    </section>
+      
+    <!-- RIGHT PANEL -->
+    <aside class="panel right-panel">
+      <div class="card-title">Patient Summary Card</div>
+
+      <div class="profile">
+        <div class="avatar">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=60&auto=format&fit=crop" alt="avatar" style="width:84px;height:84px;object-fit:cover;border-radius:50%;" />
+        </div>
+        <div class="profile-info">
+          <div class="name">Sarah Chen</div>
+          <div class="meta"><strong>Age:</strong> 34 &nbsp; • &nbsp; <strong>City:</strong> San Francisco</div>
+          <div class="meta"><strong>Phone:</strong> (555) 123-4567</div>
+          <div class="meta"><strong>Email:</strong> sarah.chen@email.com</div>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 6px 8px 6px; color:#17334f;">Policies</h3>
+
+      <div class="policies" role="table" aria-label="Patient policies">
+        <table>
+          <thead>
+            <tr>
+              <td style="width:110px">Policy #</td>
+              <td>Plan</td>
+              <td style="width:110px">Sum Insured</td>
+              <td style="width:110px">Start Date</td>
+              <td style="width:110px">End Date</td>
+              <td style="width:80px">Status</td>
+              <td style="width:110px">Actions</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HS-98765</td>
+              <td>Gold Health</td>
+              <td>$500,000</td>
+              <td>01/15/2023</td>
+              <td>01/14/2024</td>
+              <td><span class="status"><span class="dot green"></span>Active</span></td>
+              <td><button class="action-btn">Cancel</button> <button class="action-btn">Renew</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+
+    <!-- Metrics (full width) -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Active Policies</div>
+        <div class="metric-number">2,456 <span style="color:#27b35f;font-size:14px;margin-left:6px;">▲</span></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Cancelled Policies</div>
+        <div class="metric-number">189 <span style="color:#e05b5b;font-size:14px;margin-left:6px;">▼</span></div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Expired Policies</div>
+        <div class="metric-number">342</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Expiring in 30 days</div>
+        <div class="metric-number">154</div>
+      </div>
+    </div>
+
+  </main>
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true"></div>
+
+  <!-- MODAL -->
+  <div id="patientModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h2 id="modalTitle" class="modal-title">Onboard New Patient</h2>
+      <p class="modal-step">Step 1 of 3</p>
+
+      <div class="progress">
+        <div class="circle active"></div>
+        <div class="line active"></div>
+        <div class="circle"></div>
+        <div class="line"></div>
+        <div class="circle"></div>
+      </div>
+
+      <div class="modal-form">
+        <div class="row">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" placeholder="First Name" />
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last Name" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Date of Birth</label>
+            <input type="date" />
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" placeholder="Email Address" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="text" placeholder="Phone Number" />
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input type="text" placeholder="Address" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-buttons">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-back">Back</button>
+        <button class="btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+  <script src="index.js"> </script>
+</body>
+</html>
