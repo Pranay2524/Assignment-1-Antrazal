@@ -36,7 +36,8 @@ export const getPatients = async (req,res) =>{
         const sql = `select p.*,
                     (
                     select count(*) from policy 
-                    where status = 'active'
+                    where status = 'active' 
+                    and p.id = policy.patient_id
                     )  as activePolicies
                     from patients p 
                     order by p.created_at DESC`;

@@ -35,14 +35,7 @@ export const createPolicy = async (req,res) =>{
         console.log(error);
     }
 }
-export const getAllPolicies = async (req,res) =>{
-    try {
-        const [policies] = await pool.query('Select * from policy');
-        return res.status(200).json({success:true, message:"data retrieve successfully", data:policies});
-    } catch (error) {
-        console.log(error);
-    }
-}
+
 export const getPoliciesByPatient = async (req,res) =>{
     try {
         const id = req.params.id;
@@ -52,54 +45,7 @@ export const getPoliciesByPatient = async (req,res) =>{
         console.log(error);
     }
 }
-export const activePolicies = async (req,res) =>{
-    try {
-        const sql = `select count(id) as activeCount from policy where status = 'active'`
-        const [result] = await pool.query(sql);
-        return res.status(200).json({success:true, message:"get actived policies", activeCount:result[0].activeCount});
-    } catch (error) {
-        console.log(error);
-    }
-}
-export const canceledPolicies = async (req,res) =>{
-    try {
-        const sql = `select count(*) as cancelledCount from policy where status = 'cancelled'`
-        const [result] = await pool.query(sql);
-        return res.status(200).json({success:true, message:"get cancelled policies", result:result[0].cancelledCount});
-    } catch (error) {
-        console.log(error);
-        return res.json({
-            success:false,
-            error:error,
-        })
-    }
-}
-export const expiredPolicies = async (req,res) =>{
-    try {
-        const sql = `select count(*) as expiredCount from policy where status = 'expired'`
-        const [result] = await pool.query(sql);
-        return res.status(200).json({success:true, message:"get expired policies", result:result[0].expiredCount});
-    } catch (error) {
-        console.log(error);
-        return res.json({
-            success:false,
-            error:error,
-        })
-    }
-}
-export const expiryingIn30Days = async (req,res) =>{
-    try {
-        const sql = `select count(*) as policiesExpirying from policy WHERE end_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)`
-        const [result] = await pool.query(sql);
-        return res.status(200).json({success:true, message:"get expired policies", result:result[0].policiesExpirying});
-    } catch (error) {
-        console.log(error);
-        return res.json({
-            success:false,
-            error:error,
-        })
-    }
-}
+
 export const statusOfPolicies = async(req,res) =>{
     try {
         const sql = `SELECT
