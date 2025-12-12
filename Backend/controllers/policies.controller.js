@@ -1,4 +1,4 @@
-import pool from "../Connection/db";
+import pool from "../Connection/db.js";
 
 export const createPolicy = async (req,res) =>{
     try {
@@ -54,9 +54,9 @@ export const getPoliciesByPatient = async (req,res) =>{
 }
 export const activePolicies = async (req,res) =>{
     try {
-        const sql = `select count(*) as activeCount from policy where status = 'active'`
+        const sql = `select count(id) as activeCount from policy where status = 'active'`
         const [result] = await pool.query(sql);
-        return res.status(200).json({success:true, message:"get actived policies", result:result[0].activeCount});
+        return res.status(200).json({success:true, message:"get actived policies", activeCount:result[0].activeCount});
     } catch (error) {
         console.log(error);
     }
@@ -105,7 +105,8 @@ export const statusOfPolicies = async(req,res) =>{
         const sql = `SELECT
        SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END) AS activeCount,
        SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelledCount,
-       SUM(CASE WHEN status = 'expired' THEN 1 ELSE 0 END) AS expiredCount
+       SUM(CASE WHEN status = 'expired' THEN 1 ELSE 0 END) AS expiredCount,
+       SUM(CASE WHEN end_date between CURDATE() AND DATE_ADD(CURDATE(),INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS expiringCount
        FROM policy;`
         const [result] = await pool.query(sql);
         return res.status(200).json({success:true, message:"get status of policies", result:result[0]});

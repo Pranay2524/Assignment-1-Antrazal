@@ -1,3 +1,5 @@
+import pool from "../Connection/db.js";
+
 export const createPatient = async (req,res) =>{
     try {
        const {name,email,address,city,age,phone} = req.body;
@@ -32,9 +34,12 @@ export const createPatient = async (req,res) =>{
 export const getPatients = async (req,res) =>{
     try {
         const sql = `select p.*,
-                    (select count(*) from policy where status = 'active' as activePolicies) 
+                    (
+                    select count(*) from policy 
+                    where status = 'active'
+                    )  as activePolicies
                     from patients p 
-                    order by p.created_at desc`;
+                    order by p.created_at DESC`;
         const [patients] = await pool.query(sql);
         return res.status(200).json({
             success:true,
