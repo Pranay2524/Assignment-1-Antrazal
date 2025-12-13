@@ -116,61 +116,94 @@
   <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true"></div>
 
   <!-- MODAL -->
-  <div id="patientModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <h2 id="modalTitle" class="modal-title">Onboard New Patient</h2>
-      <p class="modal-step">Step 1 of 3</p>
+<div class="modal-backdrop" id="backdrop"></div>
 
-      <div class="progress">
-        <div class="circle active"></div>
-        <div class="line active"></div>
-        <div class="circle"></div>
-        <div class="line"></div>
-        <div class="circle"></div>
-      </div>
+<div id="patientModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-content">
 
-      <div class="modal-form">
-        <div class="row">
-          <div class="field">
-            <label>First Name</label>
-            <input type="text" placeholder="First Name" />
-          </div>
-          <div class="field">
-            <label>Last Name</label>
-            <input type="text" placeholder="Last Name" />
-          </div>
-        </div>
+    <h2 class="modal-title">Onboard New Patient</h2>
+    <p class="modal-step" id="stepText">Step 1 of 3</p>
 
-        <div class="row">
-          <div class="field">
-            <label>Date of Birth</label>
-            <input type="date" />
-          </div>
-          <div class="field">
-            <label>Email Address</label>
-            <input type="email" placeholder="Email Address" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label>Phone Number</label>
-            <input type="text" placeholder="Phone Number" />
-          </div>
-          <div class="field">
-            <label>Address</label>
-            <input type="text" placeholder="Address" />
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-buttons">
-        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-        <button class="btn-back">Back</button>
-        <button class="btn-next">Next →</button>
-      </div>
+    <div class="progress">
+      <div class="circle active"></div>
+      <div class="line"></div>
+      <div class="circle"></div>
+      <div class="line"></div>
+      <div class="circle"></div>
     </div>
+
+    <div class="modal-form">
+
+      <!-- STEP 1 -->
+      <div class="step step-1 active">
+        <div class="row">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="name">
+          </div>
+        </div>
+
+          <div class="row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="email">
+          </div>
+        </div>
+        
+         <div class="row">
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" id="phone">
+          </div>
+        </div>
+
+         <div class="row">
+          <div class="field">
+            <label>Age</label>
+            <input type="number" id="age">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>City</label>
+            <input type="text" id="city">
+          </div>
+        </div>
+
+        <div class="row">
+          <select id="gender">
+           <option value="MALE">Male</option>
+           <option value="FEMALE">Female</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step step-2">
+        <h3>Add Your Policies</h3>
+        <div id="policyContainer"></div>
+        <button class="btn-add" onclick="addPolicy()">＋ Add Policy</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step step-3">
+        <h3>Review & Submit</h3>
+        <p>All patient and policy details look good.</p>
+      </div>
+
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-back" onclick="prevStep()">Back</button>
+      <button class="btn-next" onclick="nextStep()">Next →</button>
+      <button class="btn-submit" onclick="submitForm()">Submit</button>
+    </div>
+
   </div>
+</div>
+
   <script src="index.js"> </script>
 </body>
 </html>

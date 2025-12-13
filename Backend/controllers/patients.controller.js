@@ -1,36 +1,46 @@
 import pool from "../Connection/db.js";
 
-export const createPatient = async (req,res) =>{
-    try {
-       const {name,email,address,city,age,phone} = req.body;
-       if(!name || !email || !address || !city || !age || !phone){
-        return res.json({
-            success: false,
-            message: "All fields are required"
-        })
-       }
-       const sql = `INSERT INTO patients(name,email,phone,age,city,address) values (?,?,?,?,?,?)`;
-       const [result] = await pool.query(sql, [
-       name,
-       email,
-       phone,
-       age,
-       city,
-       address,
-       ]);
-       return res.status(200).json({
-        success:true,
-        message: "patient created successfully",
-        patient: result.insertId,
-       })
-    } catch (error) {
-        console.log(error);
-        return res.json({
-            success:false,
-            error:error,
-        })
+export const createPatient = async (req, res) => {
+  try {
+    const { name, email, gender, city, age, phone } = req.body;
+
+    if (!name || !email || !gender || !city || !age || !phone) {
+      return res.json({
+        success: false,
+        message: "All fields are required"
+      });
     }
-}
+
+    const sql = `
+      INSERT INTO patients
+      (name, email, phone, age, city, gender)
+      VALUES (?,?,?,?,?,?)
+    `;
+
+    const [result] = await pool.query(sql, [
+      name,
+      email,
+      phone,
+      age,
+      city,
+      gender
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      message: "Patient created successfully",
+      patient: result.insertId
+    });
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+};
+
 export const getPatients = async (req,res) =>{
     try {
         const sql = `select p.*,
