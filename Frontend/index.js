@@ -30,12 +30,17 @@ const getStatus = async () => {
   expiringPolicies.innerHTML = '';
   expiringPolicies.innerHTML = `
   <div class="metric-label">Policies Expiring in 30 Days</div>
-        <div class="metric-number">${  data.result.expiringCount === undefined ? data.result.expiringCount : 0}</div>
+        <div class="metric-number">${  data.result.expiringCount === undefined ? data.result.expiringCount : 0}<span style="color:#e05b5b;font-size:14px;margin-left:6px;">▼</span></div>
   `;
   console.log("Status of Policies :", data.result);
 };
 
 getStatus();
+
+const handlePatientClick = (patientId) =>{
+  getPatientById(patientId);
+  getPoliciesByPatient(patientId);
+}
 
 const getPatients = async () =>{
   const res = await fetch(`${url}/patients`);
@@ -45,7 +50,7 @@ const getPatients = async () =>{
   container.innerHTML = '';
   patients.forEach((patient)=>{
       container.innerHTML +=  `
-      <div class="list-item">
+      <div class="list-item" onclick="handlePatientClick('${patient.id}')" id='${patient.id}'>
           <div>${patient.name}</div>
           <div>${patient.phone}</div>
           <div>${patient.city}</div>
@@ -58,8 +63,8 @@ const getPatients = async () =>{
 
 getPatients();
 
-const getPatientById = async () =>{
-  const res = await fetch(`${url}/patients/${1}`);
+const getPatientById = async (patientId) =>{
+  const res = await fetch(`${url}/patients/${patientId}`);
   const data = await res.json();
   const patient = document.querySelector("#profile");
   patient.innerHTML = `
@@ -78,8 +83,11 @@ const getPatientById = async () =>{
 
 getPatientById();
 
-const getPoliciesByPatient = async () =>{
-  const res = await fetch(`${url}/policies/${1}`)
+const getPoliciesByPatient = async (patientId) =>{
+  if(patientId === null || patientId === undefined){
+    patientId = 1;
+  }
+  const res = await fetch(`${url}/policies/${patientId}`)
   const data = await res.json();
   const policies = data.data;
   const table = document.getElementById("policies");
@@ -88,22 +96,91 @@ const getPoliciesByPatient = async () =>{
     const start_date = new Date(policy.start_date).toLocaleDateString();
     const end_date = new Date(policy.end_date).toLocaleDateString();
    table.innerHTML += `
-      <tr>
-        <td>${policy.policy_number}</td>
-        <td>${policy.plan_name}</td>
-        <td>$${policy.sum_insured}</td>
-        <td>${start_date}</td>
-        <td>${end_date}</td>
-        <td><span class="status"><span class="${policy.status === 'active' ? 'dot-green' : 'dot-red'}"></span>${policy.status}</span></td>
-        <td><button class="action-btn">Cancel</button> <button class="action-btn">Renew</button></td>
-      </tr>
-   `
+  <tr>
+    <td>${policy.policy_number}</td>
+    <td>${policy.plan_name}</td>
+    <td>$${policy.sum_insured}</td>
+    <td>${start_date}</td>
+    <td>${end_date}</td>
+
+    ${
+      policy.status === 'cancelled'
+        ? `
+          <td>
+            <span class="status">
+              <span class="${policy.status === 'active' ? 'dot-green' : 'dot-red'}"></span>
+              ${policy.status}
+            </span>
+          </td>
+          <td>
+            <button class="action-btn-disabled">
+              Cancel
+            </button>
+            <button class="action-btn-disabled">
+              Renew
+            </button>
+          </td>
+        `
+        : `
+          <td>
+            <span class="status">
+              <span class="${policy.status === 'active' ? 'dot-green' : 'dot-red'}"></span>
+              ${policy.status}
+            </span>
+          </td>
+          <td>
+            <button class="action-btn"
+              onclick="cancelPolicy('${policy.policy_number}', '${policy.patient_id}')">
+              Cancel
+            </button>
+            <button class="action-btn"
+              onclick="renewPolicy('${policy.policy_number}', '${policy.patient_id}')">
+              Renew
+            </button>
+          </td>
+        `
+    }
+  </tr>
+`;
+
   })
 }
 
 getPoliciesByPatient();
 
+const cancelPolicy = async (policyId, patientId) =>{
+  const res = await fetch(`${url}/policies/${policyId}/cancel`,{
+    method : "PUT",
+    headers:{
+        "Content-Type": "application/json"
+    }
+  })
+  const data = await res.json();
+  if(data.success === true){
+    getPoliciesByPatient(patientId);
+    getStatus();
+    getPatients();
+  }
+  console.log(data);
+}
+cancelPolicy();
 
+const renewPolicy = async (policyId) =>{
+  const res = await fetch(`${url}/policies/${policyId}/renew`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    }
+  });
+  const data = await res.json();
+  if (data.success === true) {
+    getPoliciesByPatient(1);
+    getStatus();
+    getPatients();
+  }
+  console.log(data);
+
+}
 
 
 

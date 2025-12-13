@@ -66,8 +66,14 @@ export const statusOfPolicies = async(req,res) =>{
 export const cancelPolicy = async (req,res) =>{
     try {
         const id = req.params.id;
-        const sql = `update policy set status = "cancelled", end_date = CURDATE() where id = ?`;
+        const sql = `update policy set status = "cancelled", end_date = CURDATE() where policy_number = ?`;
         const [result] = await pool.query(sql,[id]);
+        if(result.affectedRows === 0){
+               return res.status(404).json({
+                success: false,
+                message: "Policy not found"
+            });
+        }
         return res.json({
             success: true,
             message:"policy get cancelled",
@@ -75,9 +81,10 @@ export const cancelPolicy = async (req,res) =>{
         })
     } catch (error) {
        console.log(error); 
-       return res.json({
+       return res.status(500).json({
             success:false,
             error:error,
+            message:"Internal Server Error"
         }) 
     }
 }
@@ -88,9 +95,15 @@ export const renewPolicy = async (req, res) => {
             UPDATE policy 
             SET status = "active", 
                 end_date = DATE_ADD(end_date, INTERVAL 1 YEAR)
-            WHERE id = ?
+            WHERE policy_number = ?
         `;
         const [result] = await pool.query(sql, [id]);
+        if(result.affectedRows === 0){
+               return res.status(404).json({
+                success: false,
+                message: "Policy not found"
+            });
+        }
         return res.status(200).json({
             success: true,
             message: "Policy renewed successfully",
@@ -98,9 +111,10 @@ export const renewPolicy = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        return res.json({
+        return res.status(500).json({
             success:false,
             error:error,
-        })
+            message:"Internal Server Error"
+        }) 
     }
 };

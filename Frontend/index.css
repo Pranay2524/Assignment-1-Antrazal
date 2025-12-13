@@ -160,6 +160,10 @@ html body{
   background:#f6fbff;color:#1361b5;font-weight:600;transition:var(--t);
 }
 .action-btn:hover{transform:translateY(-2px);}
+.action-btn-disabled{
+  padding:7px 12px;border-radius:20px;border:1px solid #dbe9fe;
+  background:#f6fbff;color:#66696c;font-weight:600;transition:var(--t);
+}
 
 /* METRICS ------------------------------------------------*/
 .metrics-row{grid-column:1/span 2;display:flex;gap:14px;margin-top:0px;}
