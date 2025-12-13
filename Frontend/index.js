@@ -1,4 +1,5 @@
 // Fetching all data here 
+let currentPatientId = null;
 
 const url = "http://localhost:8000";
 const getStatus = async () => {
@@ -37,7 +38,9 @@ const getStatus = async () => {
 
 getStatus();
 
+
 const handlePatientClick = (patientId) =>{
+  currentPatientId = patientId;
   getPatientById(patientId);
   getPoliciesByPatient(patientId);
 }
@@ -69,6 +72,8 @@ const getPatients = async () =>{
 getPatients();
 
 const getPatientById = async (patientId) =>{
+  currentPatientId = Number(patientId);  
+  console.log("Profile loaded for:", currentPatientId);
   const res = await fetch(`${url}/patients/${patientId}`);
   const data = await res.json();
   const patient = document.querySelector("#profile");
@@ -81,12 +86,16 @@ const getPatientById = async (patientId) =>{
           <div class="meta" id= ><strong>Age :</strong> ${data.data.age}&nbsp; • &nbsp; <strong>City :</strong>  ${data.data.city}</div>
           <div class="meta"><strong>Phone :</strong> +91 ${data.data.phone}</div>
           <div class="meta"><strong>Email :</strong> ${data.data.email}</div>
+          <button 
+        class="btn-primary-add"
+        onclick="openAddPolicyModal()">
+        ＋ Add Policy
+         </button>
         </div>
   `
   console.log(data.data);
 }
 
-getPatientById();
 
 const getPoliciesByPatient = async (patientId) =>{
   if(patientId === null || patientId === undefined){
@@ -151,7 +160,6 @@ const getPoliciesByPatient = async (patientId) =>{
   })
 }
 
-getPoliciesByPatient();
 
 const cancelPolicy = async (policyId, patientId) =>{
   const res = await fetch(`${url}/policies/${policyId}/cancel`,{
@@ -168,7 +176,7 @@ const cancelPolicy = async (policyId, patientId) =>{
   }
   console.log(data);
 }
-cancelPolicy();
+
 
 const renewPolicy = async (policyId,patientId) =>{
   const res = await fetch(`${url}/policies/${policyId}/renew`, {
@@ -187,7 +195,7 @@ const renewPolicy = async (policyId,patientId) =>{
 
 }
 
-const createPatient = async () => {
+const addPatient = async () => {
   const patientData = {
     name: document.getElementById("name").value,
     email: document.getElementById("email").value,
@@ -211,6 +219,7 @@ const createPatient = async () => {
     if (data.success === true) {
       console.log("Patient ID:", data.patient);
       getPatients();
+      closeModal();
       return data.patient; 
     } else {
       alert(data.message);
@@ -224,249 +233,80 @@ const createPatient = async () => {
   }
 };
 
-const searchBar = document.getElementById("searchBar");
-
-searchBar.addEventListener("input", () => {
-  const searchValue = searchBar.value.toLowerCase().trim();
-
-  const patientCards = document.querySelectorAll(
-    "#card-container .list-item"
-  );
-
-  patientCards.forEach(card => {
-    const name = card.dataset.name.toLowerCase();
-    const phone = card.dataset.phone.toLowerCase();
-    const email = card.dataset.email.toLowerCase();
-
-    const isMatch =
-      name.includes(searchValue) ||
-      phone.includes(searchValue) ||
-      email.includes(searchValue);
-
-    card.style.display = isMatch ? "grid" : "none";
-  });
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-let currentStep = 1;
-let patientId = null;
-
-function openModal(){
-  document.getElementById("patientModal").classList.add("active");
-  document.getElementById("backdrop").classList.add("active");
-}
-
-function closeModal(){
-  document.getElementById("patientModal").classList.remove("active");
-  document.getElementById("backdrop").classList.remove("active");
-}
-
-function showStep(step){
-  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-  document.querySelector(`.step-${step}`).classList.add('active');
-
-  document.getElementById("stepText").innerText = `Step ${step} of 3`;
-
-  document.querySelector('.btn-back').style.display = step === 1 ? 'none' : 'inline-block';
-  document.querySelector('.btn-next').style.display = step === 3 ? 'none' : 'inline-block';
-  document.querySelector('.btn-submit').style.display = step === 3 ? 'inline-block' : 'none';
-
-  updateProgress(step);
-}
-
-
-/* ======================
-   STEP NAVIGATION
-====================== */
-
-async function nextStep() {
-  // STEP 1 → SAVE PATIENT
-  if (currentStep === 1) {
-    const id = await createPatient();
-    if (!id) return; // stop if API failed
-    patientId = id;
-  }
-
-  if (currentStep < 3) {
-    currentStep++;
-    showStep(currentStep);
-  }
-}
-
-function prevStep() {
-  if (currentStep > 1) {
-    currentStep--;
-    showStep(currentStep);
-  }
-}
-
-/* ======================
-   PROGRESS BAR
-====================== */
-
-function updateProgress(step) {
-  const circles = document.querySelectorAll('.circle');
-  const lines = document.querySelectorAll('.line');
-
-  circles.forEach((c, i) => {
-    c.classList.toggle('active', i < step);
-  });
-
-  lines.forEach((l, i) => {
-    l.classList.toggle('active', i < step - 1);
-  });
-}
-
-/* ======================
-   POLICY UI
-====================== */
-
-function addPolicy() {
-  const div = document.createElement('div');
-  div.className = 'policy-card';
-
-  div.innerHTML = `
-    <div class="row">
-      <div class="field">
-        <label>Policy Number</label>
-        <input type="text" class="policy_number" required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label>Plan Name</label>
-        <input type="text" class="plan_name" required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label>Sum Insured</label>
-        <input type="number" class="sum_insured" required>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label>Start Date</label>
-        <input type="date" class="start_date" required>
-      </div>
-      <div class="field">
-        <label>End Date</label>
-        <input type="date" class="end_date" required>
-      </div>
-    </div>
-  `;
-
-  document.getElementById("policyContainer").appendChild(div);
-}
-
-/* ======================
-   COLLECT POLICIES
-====================== */
-
-function collectPolicies() {
-  const policies = [];
-
-  document.querySelectorAll('.policy-card').forEach(card => {
-    policies.push({
-      patient_id: patientId,
-      policy_number: card.querySelector('.policy_number').value,
-      plan_name: card.querySelector('.plan_name').value,
-      sum_insured: card.querySelector('.sum_insured').value,
-      start_date: card.querySelector('.start_date').value,
-      end_date: card.querySelector('.end_date').value,
-      status: 'active'
-    });
-  });
-
-  return policies;
-}
-
-/* ======================
-   SUBMIT POLICIES
-====================== */
-
-async function submitForm() {
-  const policies = collectPolicies();
+const addPolicy = async () => {
+  const policyData = {
+    patient_id: document.getElementById("policyPatientId").value,
+    policy_number: document.getElementById("policyNumber").value,
+    plan_name: document.getElementById("planName").value,
+    sum_insured: document.getElementById("sumInsured").value,
+    start_date: document.getElementById("startDate").value,
+    end_date: document.getElementById("endDate").value
+  };
 
   try {
-    const res = await fetch(`${url}/policies/create`, {
+    const res = await fetch(`${url}/policies/createPolicy`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ policies })
+      body: JSON.stringify(policyData)
     });
 
     const data = await res.json();
 
     if (data.success) {
-      alert("Patient & Policies added successfully!");
-      closeModal();
+      closePolicyModal();
+      getPoliciesByPatient(currentPatientId);
+       getStatus();
+      getPatients();
     } else {
-      alert("Failed to save policies");
+      alert(data.message);
     }
-
   } catch (err) {
     console.error(err);
     alert("Server error");
   }
+};
+
+
+const searchBar = document.getElementById("searchBar");
+
+searchBar.addEventListener("input",()=>{
+  const searchValue = searchBar.value.toLowerCase().trim();
+  const patientCards = document.querySelectorAll("#card-container .list-item");
+  patientCards.forEach((card)=>{
+    const name = card.dataset.name.toLowerCase();
+    const email = card.dataset.email.toLowerCase();
+    const phone = card.dataset.phone.toLowerCase();
+
+    const isMatch = name.includes(searchValue) || email.includes(searchValue) || phone.includes(searchValue); 
+
+    card.style.display = isMatch ? "grid" : "none";
+  })
+})
+
+
+
+function openModal() {
+  document.getElementById("patientModal").classList.add("active");
+  document.getElementById("modalBackdrop").classList.add("active");
 }
 
-/* ======================
-   INIT
-====================== */
+function closeModal() {
+  document.getElementById("patientModal").classList.remove("active");
+  document.getElementById("modalBackdrop").classList.remove("active");
+}
 
-showStep(currentStep);
+function openAddPolicyModal() {
+  if (!currentPatientId) {
+    alert("Please select a patient first");
+    return;
+  }
+  console.log("✅ Patient ID received:", currentPatientId);
+  document.getElementById("policyPatientId").value = currentPatientId;
+  document.getElementById("policyModal").classList.add("active");
+  document.getElementById("modalBackdrop").classList.add("active");
+}
+
+function closePolicyModal() {
+  document.getElementById("policyModal").classList.remove("active");
+  document.getElementById("modalBackdrop").classList.remove("active");
+}
