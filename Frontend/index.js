@@ -1,7 +1,7 @@
 // Fetching all data here 
 let currentPatientId = null;
-
 const url = "http://localhost:8000";
+
 const getStatus = async () => {
   const res = await fetch(`${url}/policies/statusofpolicies`);
   const data = await res.json();
@@ -87,10 +87,15 @@ const getPatientById = async (patientId) =>{
           <div class="meta"><strong>Phone :</strong> +91 ${data.data.phone}</div>
           <div class="meta"><strong>Email :</strong> ${data.data.email}</div>
           <button 
-        class="btn-primary-add"
+        class="btn-primary btn-primary-add"
         onclick="openAddPolicyModal()">
         ＋ Add Policy
          </button>
+         <button 
+        class="btn-primary btn-primary-delete"
+        onclick="deletePatient('${data.data.id}')">
+        🗑 Delete         
+        </button>
         </div>
   `
   console.log(data.data);
@@ -232,6 +237,65 @@ const addPatient = async () => {
     return null;
   }
 };
+
+const showDefaultPatientUI = () =>{
+  const def = document.getElementById("default-patient");
+  def.innerHTML = `
+  <div class="profile" id="profile">
+        <div class="avatar"id="dp">
+          <img src="https://thumbs.dreamstime.com/b/generated-image-372601986.jpg" alt="avatar" style="width:84px;height:84px;object-fit:cover;border-radius:50%;" />
+        </div>
+        <div class="profile-info"  id="patientCard">
+          <div class="name" >Sarah Chen</div>
+          <div class="meta" id= ><strong>Age:</strong> 34 &nbsp; • &nbsp; <strong>City:</strong> San Francisco</div>
+          <div class="meta"><strong>Phone:</strong> (555) 123-4567</div>
+          <div class="meta"><strong>Email:</strong> sarah.chen@email.com</div>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 6px 8px 6px; color:#17334f;">Policies</h3>
+
+      <div class="policies" role="table" aria-label="Patient policies">
+        <table>
+          <thead>
+            <tr>
+              <td style="width:110px">Policy #</td>
+              <td>Plan</td>
+              <td style="width:110px">Sum Insured</td>
+              <td style="width:110px">Start Date</td>
+              <td style="width:110px">End Date</td>
+              <td style="width:80px">Status</td>
+              <td style="width:110px">Actions</td>
+            </tr>
+          </thead>
+          <tbody id="policies">
+            <tr>
+              <td>HS-98765</td>
+              <td>Gold Health</td>
+              <td>$500,000</td>
+              <td>01/15/2023</td>
+              <td>01/14/2024</td>
+              <td><span class="status"><span class="dot green"></span>Active</span></td>
+              <td><button class="action-btn">Cancel</button> <button class="action-btn">Renew</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  `
+}
+
+const deletePatient = async(patientId) =>{
+  const res = await fetch(`${url}/patients/delete/${patientId}`,{
+    method: "DELETE"
+  });
+  const data = await res.json();
+  if(data.success){
+    console.log("Patient deleted");
+    getPatients();
+    getStatus();
+    showDefaultPatientUI(); 
+  }
+}
 
 const addPolicy = async () => {
   const policyData = {

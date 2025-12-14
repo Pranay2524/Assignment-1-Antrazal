@@ -41,6 +41,24 @@ export const createPatient = async (req, res) => {
   }
 };
 
+export const deletePatient = async (req,res) =>{
+  try {
+    const id = req.params.id;
+    const sql = `delete from patients where id = ?`;
+    const result = await pool.query(sql,[id]);
+    return res.status(200).json({
+      success: true,
+      message:"Patient deleted"
+    });
+  } catch (error) {
+    console.log(error);
+        return res.json({
+            success:false,
+            error:error,
+        });
+  }
+}
+
 export const getPatients = async (req,res) =>{
     try {
         const sql = `select p.*,
