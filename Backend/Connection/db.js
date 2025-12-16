@@ -1,3 +1,16 @@
+/*
+*******************************************************************************************************
+*   @Parent Class Name  :   Database Configuration
+*   @Class Name         :   MySQLConnectionPool
+*   @Author             :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+*   @Company            :   Antrazal
+*   @Date               :   16-12-2025
+*   @Description        :   Creates and exports a MySQL connection pool using
+*                           environment variables for secure and scalable
+*                           database access.
+*******************************************************************************************************
+*/
+
 import mysql2 from "mysql2"
 import dotenv from "dotenv"
 dotenv.config();

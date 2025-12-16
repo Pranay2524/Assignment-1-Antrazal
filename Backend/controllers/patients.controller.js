@@ -1,4 +1,27 @@
+/*
+*********************************************************************************************************
+ *  @Apex Class Name :   PatientsController
+ *  @Author          :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company         :   Antrazal
+ *  @Date            :   16-12-2025
+ *  @Description     :   Handles business logic for patient management including
+ *                       patient creation, deletion, listing, and profile retrieval.
+ ********************************************************************************************************
+*/
 import pool from "../Connection/db.js";
+
+/*
+*********************************************************
+ *  @Method Name    :   createPatient
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Creates a new patient record after validating
+ *                      required input fields.
+ *  @param          :   req – Express request object containing patient details
+ *                      res – Express response object
+ *  @return         :   JSON response with patient ID and success status
+*********************************************************
+*/
 
 export const createPatient = async (req, res) => {
   try {
@@ -41,6 +64,17 @@ export const createPatient = async (req, res) => {
   }
 };
 
+/*
+*********************************************************
+ *  @Method Name    :   deletePatient
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Deletes a patient record from the database.
+ *  @param          :   req – Contains patient ID in route parameter
+ *                      res – Express response object
+ *  @return         :   JSON success response
+*********************************************************
+*/
 export const deletePatient = async (req,res) =>{
   try {
     const id = req.params.id;
@@ -59,6 +93,18 @@ export const deletePatient = async (req,res) =>{
   }
 }
 
+/*
+*********************************************************
+ *  @Method Name    :   getPatients
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Retrieves all patients along with their
+ *                      active policy count.
+ *  @param          :   req – Express request object
+ *                      res – Express response object
+ *  @return         :   JSON array of patients
+*********************************************************
+*/
 export const getPatients = async (req,res) =>{
     try {
         const sql = `select p.*,
@@ -83,6 +129,18 @@ export const getPatients = async (req,res) =>{
         })
     }
 }
+
+/*
+*********************************************************
+ *  @Method Name    :   getPatientById
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Fetches basic patient information using patient ID.
+ *  @param          :   req – Contains patient ID in route parameter
+ *                      res – Express response object
+ *  @return         :   JSON object containing patient details
+*********************************************************
+*/
 export const getPatientById = async (req,res) =>{
     try {
         const { id } = req.params;

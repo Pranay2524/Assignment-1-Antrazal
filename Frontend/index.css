@@ -1,4 +1,19 @@
-/* GLOBAL --------------------------------------------------*/
+/*
+*********************************************************************************************************
+ *  @File Name       :   index.css
+ *  @Author          :   Pranay Saxena (pranay.saxena@antrazal.com)
+ *  @Company         :   Antrazal
+ *  @Date            :   16-12-2025
+ *  @Description     :   Stylesheet for HealthSure Policy Operations Portal.
+ *                       Defines layout, typography, panels, tables, modals,
+ *                       responsive behavior, and dashboard visual styling.
+ *
+ *******************************************************************************************************
+ *  JIRA ID     Developer                               TITLE
+ *  EZ-5        Pranay Saxena                           Progressive add products LWC component development
+*********************************************************************************************************
+*/
+
 *{box-sizing:border-box;}
 html,body{margin:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#f3f6fa;color:#1b2b3a;}
 img{display:block;max-width:100%;}
