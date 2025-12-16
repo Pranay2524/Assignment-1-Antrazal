@@ -1,7 +1,22 @@
-// Fetching all data here 
+/*
+*********************************************************************************************************
+ *  @Apex Class Name :   HealthSureFrontendScript
+ *  @Author          :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company         :   Antrazal
+ *  @Date            :   16-12-2025
+ *  @Description     :   Handles frontend interactions including API calls,
+ *                       DOM updates, patient search, and modal management.
+ ********************************************************************************************************
+*/
 let currentPatientId = null;
 const url = "http://localhost:8000";
 
+/*
+*********************************************************************************************************
+ *  @Method Name    :   getStatus
+ *  @Description    :   Fetches policy status counts and updates dashboard metrics.
+ ********************************************************************************************************
+*/
 const getStatus = async () => {
   const res = await fetch(`${url}/policies/statusofpolicies`);
   const data = await res.json();
@@ -39,12 +54,24 @@ const getStatus = async () => {
 getStatus();
 
 
+/*
+*********************************************************************************************************
+ *  @Method Name    :   handlePatientClick
+ *  @Description    :   Handles patient selection and loads profile and policies.
+ ********************************************************************************************************
+*/
 const handlePatientClick = (patientId) =>{
   currentPatientId = patientId;
   getPatientById(patientId);
   getPoliciesByPatient(patientId);
 }
 
+/*
+*********************************************************************************************************
+ *  @Method Name    :   getPatients
+ *  @Description    :   Fetches all patients and renders patient list.
+ ********************************************************************************************************
+*/
 const getPatients = async () =>{
   const res = await fetch(`${url}/patients`);
   const data = await res.json();
@@ -71,6 +98,13 @@ const getPatients = async () =>{
 
 getPatients();
 
+
+/*
+*********************************************************************************************************
+ *  @Method Name    :   getPatientById
+ *  @Description    :   Fetches patient details and updates profile UI.
+ ********************************************************************************************************
+*/
 const getPatientById = async (patientId) =>{
   currentPatientId = Number(patientId);  
   console.log("Profile loaded for:", currentPatientId);
@@ -101,7 +135,12 @@ const getPatientById = async (patientId) =>{
   console.log(data.data);
 }
 
-
+/*
+*********************************************************************************************************
+ *  @Method Name    :   getPoliciesByPatient
+ *  @Description    :   Fetches and displays policies of a patient.
+ ********************************************************************************************************
+*/
 const getPoliciesByPatient = async (patientId) =>{
   if(patientId === null || patientId === undefined){
     patientId = 1;
@@ -165,7 +204,12 @@ const getPoliciesByPatient = async (patientId) =>{
   })
 }
 
-
+/*
+*********************************************************************************************************
+ *  @Method Name    :   cancelPolicy
+ *  @Description    :   Cancels a policy.
+ ********************************************************************************************************
+*/
 const cancelPolicy = async (policyId, patientId) =>{
   const res = await fetch(`${url}/policies/${policyId}/cancel`,{
     method : "PUT",
@@ -182,7 +226,12 @@ const cancelPolicy = async (policyId, patientId) =>{
   console.log(data);
 }
 
-
+/*
+*********************************************************************************************************
+ *  @Method Name    :   renewPolicy
+ *  @Description    :   Renews a policy.
+ ********************************************************************************************************
+*/
 const renewPolicy = async (policyId,patientId) =>{
   const res = await fetch(`${url}/policies/${policyId}/renew`, {
     method: "PUT",
@@ -200,6 +249,12 @@ const renewPolicy = async (policyId,patientId) =>{
 
 }
 
+/*
+*********************************************************************************************************
+ *  @Method Name    :   addPatient
+ *  @Description    :   Creates a new patient.
+ ********************************************************************************************************
+*/
 const addPatient = async () => {
   const patientData = {
     name: document.getElementById("name").value,
@@ -238,6 +293,19 @@ const addPatient = async () => {
   }
 };
 
+/*
+ * -----------------------------------------------------------------------------
+ * @Method Name    :   showDefaultPatientUI
+ * @Description   : 
+ * Renders the default patient profile UI on the right panel when:
+ *  - No patient is selected
+ *  - A patient is deleted
+ *  - Initial page load fallback view
+ *
+ * Displays a static sample patient card along with a sample policy table
+ * to maintain UI consistency and prevent empty state issues.
+ * -----------------------------------------------------------------------------
+ */
 const showDefaultPatientUI = () =>{
   const def = document.getElementById("default-patient");
   def.innerHTML = `
@@ -284,6 +352,13 @@ const showDefaultPatientUI = () =>{
   `
 }
 
+
+/*
+*********************************************************************************************************
+ *  @Method Name    :   deletePatient
+ *  @Description    :   Deletes a patient.
+ ********************************************************************************************************
+*/
 const deletePatient = async(patientId) =>{
   const res = await fetch(`${url}/patients/delete/${patientId}`,{
     method: "DELETE"
@@ -297,6 +372,13 @@ const deletePatient = async(patientId) =>{
   }
 }
 
+
+/*
+*********************************************************************************************************
+ *  @Method Name    :   addPolicy
+ *  @Description    :   Creates a new policy for a patient.
+ ********************************************************************************************************
+*/
 const addPolicy = async () => {
   const policyData = {
     patient_id: document.getElementById("policyPatientId").value,
@@ -330,7 +412,11 @@ const addPolicy = async () => {
   }
 };
 
-
+/*
+*********************************************************************************************************
+ *  @Description    :   Search functionality for filtering patients.
+ ********************************************************************************************************
+*/
 const searchBar = document.getElementById("searchBar");
 
 searchBar.addEventListener("input",()=>{
@@ -348,7 +434,11 @@ searchBar.addEventListener("input",()=>{
 })
 
 
-
+/*
+*********************************************************************************************************
+ *  @Description    :   Modal handling functions of Onboard New Patient.
+ ********************************************************************************************************
+*/
 function openModal() {
   document.getElementById("patientModal").classList.add("active");
   document.getElementById("modalBackdrop").classList.add("active");
@@ -359,6 +449,11 @@ function closeModal() {
   document.getElementById("modalBackdrop").classList.remove("active");
 }
 
+/*
+*********************************************************************************************************
+ *  @Description    :   Modal handling functions of Add New Policy.
+ ********************************************************************************************************
+*/
 function openAddPolicyModal() {
   if (!currentPatientId) {
     alert("Please select a patient first");

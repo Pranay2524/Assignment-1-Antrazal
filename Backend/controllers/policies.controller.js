@@ -1,5 +1,26 @@
+/*
+*********************************************************************************************************
+ *  @Apex Class Name :   PoliciesController
+ *  @Author          :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company         :   Antrazal
+ *  @Date            :   16-12-2025
+ *  @Description     :   Manages insurance policy operations including
+ *                       creation, cancellation, renewal, and status reporting.
+ ********************************************************************************************************
+*/
 import pool from "../Connection/db.js";
 
+/*
+*********************************************************
+ *  @Method Name    :   createPolicy
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Creates a new insurance policy for a patient.
+ *  @param          :   req – Policy details from request body
+ *                      res – Express response object
+ *  @return         :   JSON response with policy ID
+*********************************************************
+*/
 export const createPolicy = async (req,res) =>{
     try {
       const {patient_id, policy_number, plan_name, sum_insured, start_date, end_date, status} = req.body; 
@@ -36,6 +57,17 @@ export const createPolicy = async (req,res) =>{
     }
 }
 
+/*
+*********************************************************
+ *  @Method Name    :   getPoliciesByPatient
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Retrieves all policies associated with a patient.
+ *  @param          :   req – Contains patient ID in route parameter
+ *                      res – Express response object
+ *  @return         :   JSON array of policy records
+*********************************************************
+*/
 export const getPoliciesByPatient = async (req,res) =>{
     try {
         const id = req.params.id;
@@ -46,6 +78,18 @@ export const getPoliciesByPatient = async (req,res) =>{
     }
 }
 
+/*
+*********************************************************
+ *  @Method Name    :   statusOfPolicies
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Retrieves aggregated policy statistics such as
+ *                      active, cancelled, expired, and expiring policies.
+ *  @param          :   req – Express request object
+ *                      res – Express response object
+ *  @return         :   JSON object containing policy metrics
+*********************************************************
+*/
 export const statusOfPolicies = async(req,res) =>{
     try {
         const sql = `SELECT
@@ -63,6 +107,18 @@ export const statusOfPolicies = async(req,res) =>{
         })
     }
 }
+
+/*
+*********************************************************
+ *  @Method Name    :   cancelPolicy
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Cancels an active policy and updates the end date.
+ *  @param          :   req – Contains policy number in route parameter
+ *                      res – Express response object
+ *  @return         :   JSON success response
+*********************************************************
+*/
 export const cancelPolicy = async (req,res) =>{
     try {
         const id = req.params.id;
@@ -88,6 +144,18 @@ export const cancelPolicy = async (req,res) =>{
         }) 
     }
 }
+
+/*
+*********************************************************
+ *  @Method Name    :   renewPolicy
+ *  @Author         :   <Pranay Saxena>(pranay.saxena@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Renews a policy by extending its end date by one year.
+ *  @param          :   req – Contains policy number in route parameter
+ *                      res – Express response object
+ *  @return         :   JSON success response
+*********************************************************
+*/
 export const renewPolicy = async (req, res) => {
     try {
         const id = req.params.id;
